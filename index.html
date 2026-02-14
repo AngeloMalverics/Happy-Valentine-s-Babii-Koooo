@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Main Card Container */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4d6d;
+        }
+
+        .inside-jokes {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            font-style: italic;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .no {
+            background: #ccc;
+            color: black;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hidden {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* Photo Gallery */
+        .photos {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .photos img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #ff4d6d;
+            transition: transform 0.3s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Music Icon (optional) */
+        .music-note {
+            font-size: 40px;
+            color: #ff4d6d;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" autoplay loop>
+        <!-- Replace the src with your own music file hosted or uploaded -->
+        <source src="music.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="card">
+        <div class="name">For My Favorite Person 💖</div>
+        <h1>Hi Love</h1>
+        <p>
+            I created this website just for you. Every word, every detail, every photo... all made with you in mind. 
+            You make my days brighter and my heart warmer, and I want you to always feel how special you are to me.
+        </p>
+
+        <div class="countdown" id="countdown">
+            Counting down the days until we reach our next milestone 💞
+        </div>
+
+        <div class="inside-jokes">
+            \"Hi miss\" will always be the start of something beautiful. <br>
+            Remember, tapad ta matulog, and every little moment with you is my favorite memory. <br>
+            You're my mon amour, my love, 我的爱.
+        </div>
+
+        <div class="buttons">
+            <p>Will you stay with me forever?</p>
+            <button class="yes" onclick="sayYes()">Yes 💗</button>
+            <button class="no" id="noBtn" onmouseover="moveNo()">No 😭</button>
+        </div>
+
+        <div class="hidden" id="message">
+            You said yes! I love you more than words can explain 💞
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="photos">
+            <!-- Replace src with your photo file names. Upload these in the same directory or repo -->
+            <img src="photo1.jpg" alt="Photo 1" />
+            <img src="photo2.jpg" alt="Photo 2" />
+            <img src="photo3.jpg" alt="Photo 3" />
+            <img src="photo4.jpg" alt="Photo 4" />
+        </div>
+
+        <!-- Optional Music Icon -->
+        <div class="music-note">🎵</div>
+    </div>
+
+    <script>
+        // Countdown Timer: Replace with your anniversary or special date
+        const anniversaryDate = new Date("2026-03-01"); // Set your date here
+        const countdownEl = document.getElementById("countdown");
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = anniversaryDate - now;
+
+            if (diff <= 0) {
+                countdownEl.innerText = "Happy Anniversary 💖";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            countdownEl.innerText = `Anniversary in ${days} days and ${hours} hours 💕`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function sayYes() {
+            document.getElementById("message").classList.remove("hidden");
+        }
+
+        function moveNo() {
+            const btn = document.getElementById("noBtn");
+            const x = Math.random() * 300;
+            const y = Math.random() * 300;
+            btn.style.position = "relative";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+    </script>
+</body>
+</html>
